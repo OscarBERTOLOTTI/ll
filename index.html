@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STOP – Arrêt du Tabac</title>
+  <style>
+    /* Reset & base */
+    html,body{margin:0;padding:0;box-sizing:border-box}
+    *,*::before,*::after{box-sizing:inherit}
+    :root{
+      --bg-a:#ffffff;
+      --ink:#0f172a;
+      --muted:#5b647a;
+      --brand:#1a7f3e;
+      --brand-2:#7DB666;
+      --card:#ffffff;
+      --line:#e8eaee;
+      --shadow:0 10px 30px #0f172a14;
+      --radius:22px;
+      --glow:#39d35455;
+    }
+    body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--ink);min-height:100vh;line-height:1.55;background:transparent}
+    a{text-decoration:none;color:var(--brand);position:relative}
+    .u-underline{background-image:linear-gradient(currentColor,currentColor);background-position:0 100%;background-repeat:no-repeat;background-size:0% 2px;transition:background-size .25s ease}
+    a:hover.u-underline{background-size:100% 2px}
+
+    /* Background gradient */
+    body::before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(1200px 800px at -10% -10%, #c3ffd6 0%, transparent 60%),radial-gradient(1000px 700px at 110% 20%, #e3d6ff 0%, transparent 55%),linear-gradient(180deg,#ffffff 0%,#f4f7ff 35%,#eef8f1 100%)}
+    body::after{content:"";position:fixed;inset:-10% -10% -10% -10%;z-index:-2;pointer-events:none;opacity:.55;background:radial-gradient(800px 500px at 50% -10%, #dfffe9 0%, transparent 60%);filter: blur(46px)}
+
+    /* Typo */
+    .h1{font-size:clamp(30px,5.2vw,52px);font-weight:850;letter-spacing:-.02em;line-height:1.05;margin:0 0 14px}
+    .h2{font-size:clamp(22px,3.3vw,36px);font-weight:800;margin:0 0 10px}
+    .lead{font-size:clamp(15px,1.7vw,18px);color:var(--muted)}
+
+    /* Layout */
+    .container{max-width:1180px;margin:0 auto;padding:0 22px}
+    .section{padding:88px 0}
+    .center{text-align:center}
+
+    /* Header */
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(10px);background:#ffffffd9;border-bottom:1px solid var(--line);z-index:50}
+    .navbar{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:#1f2b20}
+    .brand img{width:34px;height:34px}
+    .nav-links{display:flex;gap:22px}
+    .nav-links a{color:var(--brand);font-weight:650}
+    .nav-links a:hover{color:var(--brand-2)}
+
+    /* Ribbon */
+    .ribbon{padding:10px 0;background:linear-gradient(90deg,#ecf7ef,#f0f4ff);border-bottom:1px solid var(--line)}
+    .ribbon .text{font-size:.98rem;color:#4a5568}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}
+    @media(min-width:960px){.hero{grid-template-columns:1.05fr .95fr}}
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #94d19f;background:#f1fcf3;border-radius:999px;padding:6px 10px;color:#2f855a;font-weight:700;font-size:.82rem;margin-bottom:10px}
+    .headline .hi{background:linear-gradient(90deg,var(--brand-2),#39d354);-webkit-background-clip:text;color:transparent}
+    .sub{color:var(--muted);max-width:56ch;margin:8px 0 22px}
+
+    /* Store badges carrés */
+    .store-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:10px 0 18px}
+    .store-card{width:160px;height:160px;border-radius:18px;background:transparent;border:none;display:flex;align-items:center;justify-content:center;box-shadow:none;transition:transform .2s ease}
+    .store-card:hover{transform:translateY(-2px)}
+    .store-card img{height:85%;width:auto}
+    @media(max-width:520px){.store-card{width:130px;height:130px}}
+
+    /* Mock phones */
+    .mock{position:relative;height:480px;display:flex;justify-content:center;align-items:end;overflow:visible}
+    /* Halo elliptique centré sous les deux téléphones, sans fond visible du conteneur */
+    .mock::before{content:"";position:absolute;left:50%;bottom:12px;width:460px;height:58px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side, rgba(16,24,40,.18) 0%, rgba(16,24,40,.12) 45%, rgba(16,24,40,0) 70%);filter:blur(6px);z-index:0}
+    .mock img{width:250px;border-radius:26px;position:absolute;bottom:0;transition:transform .6s ease}
+    .mock .front{left:50%;transform:translateX(-90%) rotate(-6deg);z-index:2;animation:floatY 6s ease-in-out infinite}
+    .mock .back{left:50%;transform:translateX(-10%) rotate(7deg);opacity:1;animation:floatYBack 7s ease-in-out infinite}
+    .mock:hover .front{transform:translateX(-90%) rotate(-4deg)}
+    .mock:hover .back{transform:translateX(-10%) rotate(5deg)}
+    @keyframes floatY{0%{transform:translateY(0) translateX(-90%) rotate(-6deg)}50%{transform:translateY(-8px) translateX(-90%) rotate(-6deg)}100%{transform:translateY(0) translateX(-90%) rotate(-6deg)}}
+    @keyframes floatYBack{0%{transform:translateY(0) translateX(-10%) rotate(7deg)}50%{transform:translateY(-8px) translateX(-10%) rotate(7deg)}100%{transform:translateY(0) translateX(-10%) rotate(7deg)}}
+
+    /* Features */
+    .features .desc{color:var(--muted);max-width:60ch;margin:0 auto 48px}
+    .grid{display:grid;gap:22px;grid-template-columns:1fr}
+    @media(min-width:820px){.grid{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border:1px solid #edf2ef;border-radius:18px;padding:24px;box-shadow:var(--shadow);text-align:left;transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease}
+    .card:hover{transform:translateY(-4px);box-shadow:0 14px 40px #0f172a1c;border-color:#e4efe8}
+    .ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;margin-bottom:12px;font-size:22px}
+    .ico.heart{background:#ecfdf5;color:#0e9f6e}
+    .ico.sun{background:#fff7ed;color:#f59e0b}
+    .ico.target{background:#eef2ff;color:#6366f1}
+    .card h3{margin:0 0 6px;font-size:19px}
+    .card p{margin:0;color:var(--muted);font-size:1rem}
+
+    /* Ratings façon Cal AI */
+    .ratings-band{padding:18px 0 0; margin-top:40px}
+    .ratings-wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-items:center}
+    .rating-badge{display:flex;align-items:center;gap:10px;border:1px solid #e6ebea;background:#ffffffb8;backdrop-filter:blur(8px);border-radius:18px;padding:10px 14px;box-shadow:var(--shadow)}
+    .laurel{font-size:18px}
+    .score{font-weight:800}
+    .stars{color:#f59e0b;font-weight:800;letter-spacing:.5px}
+
+    /* Dark mode banner */
+    .darkmode{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b1220,#0f172a);color:#e5e7eb;border-radius:var(--radius);padding:36px 26px;display:grid;gap:10px;border:1px solid #243049}
+    .darkmode::after{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#39d35422,#7DB66622,#ffffff00,#39d35422);filter:blur(40px);opacity:.45;z-index:0}
+    .darkmode > *{position:relative;z-index:1}
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #174c2f;background:#10221a;border-radius:999px;padding:6px 10px;color:#8de0a2;font-weight:700;font-size:.82rem}
+
+    /* Testimonials section (clair, cohérent avec le reste) */
+    .testimonials{background:transparent;color:inherit}
+    .testimonials .section-inner{padding:80px 0}
+    .testimonials .grid{display:grid;grid-template-columns:1fr;gap:18px}
+    @media(min-width:960px){.testimonials .grid{grid-template-columns:repeat(3,1fr)}}
+    .quote{background:#ffffff;border:1px solid #ecf1ee;border-radius:16px;padding:18px;color:#394150;box-shadow:0 8px 24px #0f172a0d}
+    .quote .stars{color:#f59e0b;margin-bottom:8px;font-weight:800;letter-spacing:.5px}
+
+    /* CTA */
+    .cta-wrap{background:linear-gradient(180deg,#ffffff 0%,#f1fff6 100%);padding:2px;border-radius:var(--radius)}
+    .cta{background:#fff;border-radius:var(--radius);padding:40px 24px;text-align:center;border:1px solid #e4efe8;box-shadow:var(--shadow)}
+    .cta h3{margin:0 0 8px;font-size:clamp(22px,3vw,30px)}
+    .cta p{color:var(--muted);margin:0 0 28px}
+    /* Extra spacing before CTA section */
+    #cta{padding-top:120px}
+    .btn{display:inline-block;background:#176e36;color:#fff;font-weight:700;border-radius:12px;padding:12px 18px;border:1px solid #176e36;transition:background .2s ease,border-color .2s ease}
+    .btn:hover{background:#135a2e;border-color:#135a2e}
+
+    /* Footer */
+    footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);background:#ffffffc8;backdrop-filter:blur(6px)}
+    .foot-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+
+    /* Legal pages */
+    .legal{padding:60px 0}
+    .legal h2{margin:0 0 12px;font-size:28px}
+    .legal p{color:var(--muted);max-width:70ch}
+
+    /* Legal overlay panels (CSS-only state variant via :target) */
+    .legal-panel{display:none;position:fixed;inset:0;z-index:80}
+    .legal-backdrop{position:absolute;inset:0;background:#0f172a99;backdrop-filter:blur(4px)}
+    .legal-card{position:absolute;inset:auto;left:50%;top:6vh;transform:translateX(-50%);width:min(880px,92vw);max-height:88vh;overflow:auto;background:#fff;border:1px solid #e7ece8;border-radius:16px;box-shadow:0 24px 80px #0f172a33;padding:22px}
+    .legal-card h2{margin:0 0 8px;font-size:24px}
+    .legal-card p{color:var(--muted)}
+    .legal-actions{display:flex;justify-content:flex-end;margin-top:14px}
+    .btn-close{display:inline-block;padding:10px 14px;border-radius:10px;background:#f1f5f3;border:1px solid #e2e8e4;color:#1f2b20;font-weight:600}
+    .btn-close:hover{background:#e9f2ee}
+    /* Show when targeted */
+    #privacy:target, #terms:target, #cgu:target{display:block}
+
+
+.section-stop {
+  display: flex;
+  align-items: center;          /* centre verticalement le contenu */
+  justify-content: center;      /* espace équilibré gauche/droite */
+  gap: 60px;                    /* espace entre le téléphone et les cartes */
+  padding: 100px 40px;
+  max-width: 1200px;
+  margin: 0 auto;               /* centre la section sur la page */
+  min-height: 100vh;            /* occupe toute la hauteur de l’écran */
+}
+
+/* Image du téléphone */
+.section-stop .phone {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.section-stop .phone img {
+  width: 320px;
+  height: auto;
+  border-radius: 40px;
+  background: transparent;
+  box-shadow: 0 10px 40px rgba(255, 255, 255, 0);
+  object-fit: contain;
+}
+
+/* Contenu texte et cartes */
+.section-stop .content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;      /* centre verticalement les cartes */
+}
+
+.section-stop .content h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 40px;
+  color: #0f172a;
+}
+
+.section-stop .content h2 span {
+  color: #4ade80; /* vert clair */
+}
+
+.section-stop .cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-stop .card {
+  background: #fff;
+  border: 1px solid #dcdfe4;
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.section-stop .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.section-stop .card h3 {
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+  color: #111;
+}
+
+.section-stop .card p {
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+#google_translate_element {
+  display: inline-block !important;
+  margin-left: 12px;
+  transform: scale(0.9);
+  transform-origin: right center;
+  z-index: 9999;
+}
+
+.goog-te-gadget {
+  font-size: 0.85rem !important;
+  font-family: 'Inter', sans-serif !important;
+  color: #1a7f3e !important;
+}
+
+.goog-te-gadget img {
+  display: none !important; /* supprime le logo Google si tu veux */
+}
+
+    @media (prefers-reduced-motion: reduce){
+      .mock img{transition:none;animation:none}
+      .card{transition:none}
+      .btn::before{animation:none}
+    }
+  </style>
+  <script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement(
+      { pageLanguage: 'fr', includedLanguages: 'en,fr', layout: google.translate.TranslateElement.InlineLayout.SIMPLE },
+      'google_translate_element'
+    );
+  }
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="brand">
+        <img src="https://i.postimg.cc/T27zMvKs/ab301d-23.png" alt="STOP logo">
+        <span>STOP</span>
+      </div>
+     
+      <div class="nav-links">
+        <a class="u-underline" href="#accueil">Accueil</a>
+        <a class="u-underline" href="#features">Fonctionnalités</a>
+        <a class="u-underline" href="#cta">Essai</a>
+        <a class="u-underline" href="#privacy">Privacy</a>
+        <a class="u-underline" href="#terms">Terms</a>
+        <a class="u-underline" href="#cgu">CGU</a>
+         <div id="google_translate_element"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="ribbon">
+    <div class="container center">
+      <div class="text">L’application STOP sera bientôt disponible</div>
+    </div>
+  </div>
+
+  <main>
+    <section id="accueil" class="section">
+      <div class="container hero">
+        <div>
+          <div class="badge">✅ Nouvelle version — plus simple, plus motivante</div>
+          <h1 class="h1 headline">Votre nouvelle vie <span class="hi">sans cigarette</span> commence ici.</h1>
+          <p class="lead sub">STOP vous guide pas à pas vers une vie plus saine, plus libre et pleine d’énergie — loin de la dépendance.</p>
+          <div class="store-row">
+            <div class="store-card"><img src="https://i.postimg.cc/CKhBq8wb/ab301d-26.png" alt="App Store bientôt"></div>
+            <div class="store-card"><img src="https://i.postimg.cc/3NFQmk8G/ab301d-25.png" alt="Google Play bientôt"></div>
+          </div>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <img class="front" src="https://i.postimg.cc/qMmD6ssb/Design-sans-titre-92.png" alt="" role="presentation">
+          <img class="back" src="https://i.postimg.cc/NLqgt3d3/Design-sans-titre-95.png" alt="" role="presentation">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section features">
+      <div class="container center">
+        <h2 class="h2 title">Pourquoi choisir STOP ?</h2>
+        <p class="desc">Suivi des progrès, plan personnalisé et motivation au quotidien pour une vie durablement libérée du tabac.</p>
+        <div class="grid">
+          <div class="card">
+            <span class="ico heart" aria-hidden="true">💚</span>
+            <h3>Retrouvez votre vitalité</h3>
+            <p>Chaque jour sans cigarette est un pas vers plus d’énergie et un corps plus sain.</p>
+          </div>
+          <div class="card">
+            <span class="ico sun" aria-hidden="true">☀️</span>
+            <h3>Une nouvelle liberté</h3>
+            <p>Reprenez le contrôle de votre quotidien, sans pression ni culpabilité.</p>
+          </div>
+          <div class="card">
+            <span class="ico target" aria-hidden="true">🎯</span>
+            <h3>Un futur plus serein</h3>
+            <p>Avancez pas à pas vers une vie équilibrée, solide et durable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ratings-band">
+      <div class="container center">
+        <div class="h2" style="margin-bottom:6px">Plus de 10 avis de bêta‑testeurs conquis</div>
+        <div class="ratings-wrap">
+          <div class="rating-badge"><span class="laurel">🏅</span> <span class="score">4.8/5</span> <span class="stars">★★★★★</span></div>
+          <div class="rating-badge"><span class="laurel">🏆</span> <span class="score">4.7/5</span> <span class="stars">★★★★★</span></div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="testimonials">
+      <div class="container section-inner">
+        
+        <div class="grid">
+          <div class="quote">
+            <div class="stars">★★★★★</div>
+            “J’ai réduit sans stress. Interface claire et motivante au quotidien.”
+          </div>
+          <div class="quote">
+            <div class="stars">★★★★☆</div>
+            “Les rappels et le suivi m’aident à tenir mes objectifs semaine après semaine.”
+          </div>
+          <div class="quote">
+            <div class="stars">★★★★★</div>
+            “Très simple à utiliser, je vois enfin mes progrès. Je recommande !”
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <section class="section-stop">
+    <div class="phone">
+      <!-- Remplace l'image ci-dessous par ton mockup réel -->
+      <img class="back" src="https://i.postimg.cc/NLqgt3d3/Design-sans-titre-95.png" alt="" role="presentation">
+    </div>
+
+    <div class="content">
+      <h2>Ce que propose <span>STOP</span></h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Suivi de vos progrès</h3>
+          <p>Cigarettes évitées, économies réalisées et jours de vie regagnés.</p>
+        </div>
+
+        <div class="card">
+          <h3>Plan personnalisé</h3>
+          <p>Répondez à quelques questions et recevez un plan adapté à votre rythme et vos besoins.</p>
+        </div>
+
+        <div class="card">
+          <h3>Motivation quotidienne</h3>
+          <p>Recevez chaque jour des conseils personnalisés pour rester motivé.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="cta" class="section">
+      <div class="container">
+        <div class="cta-wrap">
+          <div class="cta">
+            <h3>L’application arrive bientôt</h3>
+            <p>L’application sera bientôt disponible — soyez patients.</p>
+            <a class="btn" href="#accueil">Bientôt disponible</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+  </main>
+
+  <!-- Legal overlays (state variants) -->
+  <section id="privacy" class="legal-panel" aria-modal="true" role="dialog">
+    <a class="legal-backdrop" href="#"></a>
+    <div class="legal-card" role="document">
+      <h2>Privacy Policy</h2>
+      <p>Votre politique de confidentialité sera affichée ici. Ajoutez votre texte complet quand prêt.</p>
+      <div class="legal-actions">
+        <a class="btn-close" href="#">Fermer</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="terms" class="legal-panel" aria-modal="true" role="dialog">
+    <a class="legal-backdrop" href="#"></a>
+    <div class="legal-card" role="document">
+      <h2>Terms of Use</h2>
+      <p>Vos conditions d’utilisation seront affichées ici. Ajoutez votre texte complet quand prêt.</p>
+      <div class="legal-actions">
+        <a class="btn-close" href="#">Fermer</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="cgu" class="legal-panel" aria-modal="true" role="dialog">
+    <a class="legal-backdrop" href="#"></a>
+    <div class="legal-card" role="document">
+      <h2>CGU</h2>
+      <p>Vos Conditions Générales d’Utilisation seront affichées ici. Ajoutez votre texte complet quand prêt.</p>
+      <div class="legal-actions">
+        <a class="btn-close" href="#">Fermer</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container center">
+      <div class="foot-grid">
+        <a class="u-underline" href="#features">Fonctionnalités</a>
+        <a class="u-underline" href="#cta">Essai</a>
+        <a class="u-underline" href="mailto:contact@newworldbusiness.eu">Contact</a>
+        <a class="u-underline" href="#privacy">Privacy</a>
+        <a class="u-underline" href="#terms">Terms</a>
+        <a class="u-underline" href="#cgu">CGU</a>
+      </div>
+      <div style="margin-top:10px">© 2025 STOP — Tous droits réservés</div>
+    </div>
+  </footer>
+</body>
+</html>
